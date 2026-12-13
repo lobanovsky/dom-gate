@@ -1,0 +1,39 @@
+name: Gate CI/CD
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    concurrency: gate-${{ github.ref }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --legacy-peer-deps
+      - run: npm test -- --run
+      - run: npm run build
+        env:
+          VITE_BACKEND_URL: https://gate-backend.housekpr.ru
+      - name: Публикация и проверка версии
+        if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+        env:
+          DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
+        run: |
+          set -eo pipefail
+          key=$(mktemp)
+          trap 'rm -f "$key"' EXIT
+          printf '%s\n' "$DEPLOY_KEY" > "$key"
+          unset DEPLOY_KEY
+          echo "$GITHUB_SHA" > build/version.txt
+          tar -C build -czf - . | ssh -T -i "$key" -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=.github/known_hosts -p 2222 mr17dom1@109.173.116.61
+          curl -fsS --retry 3 https://gate.mr17dom1.ru/version.txt | cmp build/version.txt -
+          curl -fsS https://gate.mr17dom1.ru/ | cmp build/index.html -

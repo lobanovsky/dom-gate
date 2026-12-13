@@ -1,0 +1,19 @@
+services:
+  dom-gate:
+    image: nginx:alpine
+    container_name: dom-gate
+    restart: unless-stopped
+    volumes:
+      - ./www:/srv/www:ro
+      - ./conf/conf.d/default.conf:/etc/nginx/conf.d/default.conf:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=housekpr-network"
+      - "traefik.http.routers.dom-gate.rule=Host(`gate.mr17dom1.ru`)"
+      - "traefik.http.routers.dom-gate.entrypoints=https"
+      - "traefik.http.routers.dom-gate.tls.certresolver=letsEncrypt"
+      - "traefik.http.services.dom-gate.loadbalancer.server.port=80"
+    networks: [housekpr-network]
+networks:
+  housekpr-network:
+    external: true
