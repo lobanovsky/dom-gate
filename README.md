@@ -1,92 +1,71 @@
+<div align="center">
+
 # dom-gate
 
-PWA для управления шлагбаумами на базе устройств ELDES. Развёрнуто по адресу [gate.mr17dom1.ru](https://gate.mr17dom1.ru).
+**Шлагбаумы жилого комплекса на одном экране**
 
-## Что умеет
+[![Сборка и публикация](https://github.com/lobanovsky/dom-gate/actions/workflows/deploy.yml/badge.svg?branch=master)](https://github.com/lobanovsky/dom-gate/actions/workflows/deploy.yml)
+![React 19](https://img.shields.io/badge/React-19-087EA4?logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)
 
-- Авторизация / регистрация / сброс пароля
-- Просмотр списка зон и устройств (шлагбаумов)
-- Открытие шлагбаума немедленно или с задержкой 45 секунд
-- Звонок на устройство через `tel:` (если у устройства задан номер телефона)
-- Установка как PWA на телефон (offline-capable через Service Worker)
+[Открыть приложение](https://gate.mr17dom1.ru) · [Локальный запуск](#локальный-запуск) · [Публикация](#публикация)
 
-## Стек
+</div>
 
-| Слой | Технология |
-|---|---|
-| UI | React 19 + TypeScript, MUI v9, styled-components |
-| Сборка | Vite |
-| Состояние | Redux Toolkit + redux-persist |
-| HTTP | Axios (base URL — `VITE_BACKEND_URL`) |
-| Уведомления | notistack |
-| PWA | Workbox + Vite |
-| Тесты | Vitest + React Testing Library |
+Житель выбирает зону и нажимает **«Заехать»** или **«Выехать»**. Приложение отправляет команду через API. Если у устройства есть номер телефона, рядом с кнопкой появляется значок трубки для звонка.
 
-## Почему Vite
+<p align="center">
+  <img src="docs/light.png" width="30%" alt="Экран входа по электронной почте и паролю">
+  <img src="docs/day.png" width="30%" alt="Въезд и выезд с территории и паркинга в светлой теме">
+  <img src="docs/night.png" width="30%" alt="Управление шлагбаумами в тёмной теме">
+</p>
 
-Проект был переведён с `react-scripts` / Create React App на Vite, потому что CRA устарел и плохо сочетается с современными версиями React, TypeScript и тестовых библиотек. Vite быстрее запускает dev-сервер, быстрее собирает приложение и лучше подходит для React 19 + TypeScript 6. Деплойный контракт сохранён: production-сборка по-прежнему создаётся в `./build/`.
+<p align="center"><em>Вход и управление в двух темах. Зоны и устройства на скриншотах вымышлены.</em></p>
 
-## Быстрый старт
+## Как пользоваться
 
-```bash
-# установить зависимости
-npm install --legacy-peer-deps
+1. Откройте [gate.mr17dom1.ru](https://gate.mr17dom1.ru) на телефоне. Войдите или зарегистрируйтесь.
+2. Выберите устройство из списка доступных вам зон. Чтобы обновить список, нажмите значок со стрелкой в левом верхнем углу.
+3. Для быстрого запуска добавьте приложение на домашний экран через меню браузера. Для отправки команд через API нужен интернет.
 
-# запустить dev-сервер
-VITE_BACKEND_URL=https://api.example.com npm start
-```
+## Локальный запуск
 
-Приложение будет доступно на [http://localhost:3000](http://localhost:3000).
-
-## Переменные окружения
-
-| Переменная | Обязательная | Описание |
-|---|---|---|
-| `VITE_BACKEND_URL` | да | Базовый URL бэкенда, рекомендуемый вариант для Vite |
-| `REACT_APP_BACKEND_URL` | нет | Legacy fallback для совместимости со старой CRA-конфигурацией |
-
-## Команды
+Понадобятся Node.js 24, npm и совместимый API. Репозиторий содержит только фронтенд. Список устройств и права доступа определяет сервер.
 
 ```bash
-npm start                        # Dev-сервер Vite на :3000
-npm run dev                      # То же, что npm start
-npm run build                    # Type-check и production-сборка в ./build/
-npm run build:dev                # Type-check и сборка в development mode
-npm test                         # Vitest в watch-режиме
-npm test -- --run                # Тесты однократно
+git clone https://github.com/lobanovsky/dom-gate.git
+cd dom-gate
+npm ci --legacy-peer-deps
+VITE_BACKEND_URL=https://api.example.com npm run dev
 ```
+
+Замените `https://api.example.com` на адрес тестового API. Разрешите на нём запросы с [http://localhost:3000](http://localhost:3000) и откройте этот адрес в браузере.
+
+Vite подставляет `VITE_BACKEND_URL` при сборке. Значение видно в браузере, поэтому не помещайте в него ключи или пароли.
+
+| Команда | Результат |
+| --- | --- |
+| `npm test` | Vitest следит за изменениями файлов |
+| `npm test -- --run` | Однократный запуск тестов |
+| `VITE_BACKEND_URL=https://api.example.com npm run build` | Проверка типов и сборка в каталоге `build/` |
+
+## Как устроен клиент
+
+| Каталог | Назначение |
+| --- | --- |
+| [views/auth](src/views/auth) | Вход, регистрация и восстановление пароля |
+| [views/eldes](src/views/eldes) | Зоны, устройства и команды для шлагбаумов ELDES |
+| [components](src/components) | Общие элементы интерфейса на Material UI и styled-components |
+| [store](src/store) | Состояние сессии и список устройств в Redux Toolkit |
+| [backend](src/backend) | Настройка Axios и обработка ошибок авторизации |
 
 ## Публикация
 
-GitHub Actions проверяет тесты и сборку. При обновлении master или ручном запуске на master сборка отправляется через SSH в ~/dom-gate на Ubuntu. API остаётся на https://gate-backend.housekpr.ru.
+[GitHub Actions](.github/workflows/deploy.yml) запускает тесты и сборку для pull request. При обновлении `master` или ручном запуске из этой ветки добавляется этап публикации.
 
-На сервере нужны Python 3.12+, deploy.py, каталог www, docker-compose.yml и conf/conf.d/default.conf. Для запуска используется docker compose up -d. Traefik обслуживает HTTPS. Конфигурация сервера обновляется вручную.
+1. GitHub Actions передаёт сборку на сервер по SSH. Для этого используется отдельный ключ `DEPLOY_KEY`.
+2. [Скрипт на сервере](deploy.py) проверяет архив и переключает ссылку `current` на новый каталог. Предыдущая сборка остаётся в `previous`.
+3. [nginx](conf/conf.d/default.conf) раздаёт файлы в [Docker](docker-compose.yml), а Traefik обслуживает HTTPS. GitHub Actions сверяет опубликованные `version.txt` и `index.html` с файлами сборки.
 
-Секрет DEPLOY_KEY соответствует отдельному ключу с restrict и принудительной командой flock /home/mr17dom1/dom-gate/deploy.lock python3 /home/mr17dom1/dom-gate/deploy.py. Скрипт переключает ссылку current и сохраняет previous. Для отката повторно запустите успешную сборку нужного коммита.
-
-## Структура src/
-
-```
-src/
-├── backend/        # axios-клиент и типы API
-├── components/     # переиспользуемые компоненты (layout, loading, кнопки)
-├── hooks/          # кастомные хуки
-├── services/       # сервисный слой
-├── store/          # Redux-срез auth (auth/reducer.ts)
-├── utils/          # константы (IS_DEBUG и др.)
-└── views/          # страницы: auth/, eldes/, profile/
-```
-
-## Основные API-эндпоинты
-
-| Метод | Путь | Описание |
-|---|---|---|
-| POST | `/api/v1/auth/login` | Вход |
-| POST | `/api/v1/auth/registration` | Регистрация |
-| POST | `/api/v1/auth/reset-password` | Сброс пароля |
-| GET | `/api/private/devices` | Список зон и устройств |
-| POST | `/api/private/devices/:id/open` | Открыть шлагбаум |
-| POST | `/api/private/devices/:id/open-delayed?delay=45` | Открыть с задержкой |
-| PATCH | `/api/private/users/:id/platform` | Обновить платформу пользователя |
-
-401 / 403 ответы автоматически разлогинивают пользователя.
+Конфигурация сервера обновляется отдельно. Для собственного развёртывания настройте домен, сеть Docker, адрес API, SSH-подключение и ключ хоста под свою инфраструктуру.
