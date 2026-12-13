@@ -12,7 +12,6 @@ import CloseIcon from '@mui/icons-material/Close';
 import ContentCopyIcon from '@mui/icons-material/ContentCopy';
 import CheckIcon from '@mui/icons-material/Check';
 import {Container} from "../../styled";
-import {AuthDebugButtons} from "../../auth/DebugButtons";
 import {useSelector, useDispatch} from "react-redux";
 import {getSoundEnabled, getAuth} from "store/auth/selectors";
 import {toggleSound, logout} from "store/auth/reducer";
@@ -73,6 +72,8 @@ const handleUpdate = async () => {
     window.location.reload();
 };
 
+const donationPhone = import.meta.env.VITE_DONATION_PHONE?.trim() ?? '';
+
 export const AppHeader = ({dark, onToggleTheme}: {dark: boolean; onToggleTheme: () => void}) => {
     const [refreshing, setRefreshing] = useState(false);
     const [donateOpen, setDonateOpen] = useState(false);
@@ -87,7 +88,7 @@ export const AppHeader = ({dark, onToggleTheme}: {dark: boolean; onToggleTheme: 
 
     const copyPhone = async () => {
         try {
-            await navigator.clipboard.writeText('+79267936363');
+            await navigator.clipboard.writeText(donationPhone.replace(/[^+\d]/g, ''));
             setCopied(true);
             setCopyError(false);
         } catch {
@@ -134,14 +135,13 @@ export const AppHeader = ({dark, onToggleTheme}: {dark: boolean; onToggleTheme: 
                             </IconButton>
                         </Tooltip>
                     }
-                    <AuthDebugButtons/>
                 </HeaderSlot>
             </HeaderBar>
-            <div style={{textAlign: 'center'}}>
+            {donationPhone && <div style={{textAlign: 'center'}}>
                 <DonateLink type="button" onClick={openDonate}>
                     Поблагодарить разработчика
                 </DonateLink>
-            </div>
+            </div>}
         </HeaderStack>
         <Dialog
             open={donateOpen}
@@ -168,7 +168,7 @@ export const AppHeader = ({dark, onToggleTheme}: {dark: boolean; onToggleTheme: 
                 </Typography>
                 <Box sx={{p: 2.5, mb: 3, borderRadius: '12px', bgcolor: 'background.default', textAlign: 'center'}}>
                     <Typography sx={{fontSize: {xs: '1.35rem', sm: '1.5rem'}, fontWeight: 700, userSelect: 'text', whiteSpace: 'nowrap'}}>
-                        +7-926-793-63-63
+                        {donationPhone}
                     </Typography>
                     <Typography color="text.secondary" sx={{mt: 0.75}}>
                         Евгений Л.
