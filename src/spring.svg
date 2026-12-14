@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="360" height="320">
+  <defs>
+    <g id="leaf">
+      <path d="M0 17Q-24 5 0-22Q24 5 0 17" fill="#57b76d"/>
+      <path d="M0 17Q-24 5 0-22Z" fill="#98d658"/>
+      <path d="M0 22V-12M0 8L-8 0M0 4L8-4M0-3L-5-8" fill="none" stroke="#e0f5ad" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <use xlink:href="#leaf" transform="translate(52 120) rotate(44)"/>
+  <use xlink:href="#leaf" transform="translate(30 123) rotate(-23) scale(.67)"/>
+  <use xlink:href="#leaf" transform="translate(227 34) rotate(22) scale(.74)"/>
+  <use xlink:href="#leaf" transform="translate(308 168) rotate(-40) scale(1.25)"/>
+  <use xlink:href="#leaf" transform="translate(143 237) rotate(-65) scale(.9)"/>
+  <use xlink:href="#leaf" transform="translate(36 283) rotate(34) scale(.55)"/>
+  <path stroke="white" stroke-width="6" stroke-linecap="round" d="M110 69h0M164 151h0M302 52h0M245 257h0M66 206h0M159 303h0"/>
+  <path stroke="#81c774" stroke-width="4" stroke-linecap="round" d="M14 43h0M151 94h0M255 106h0M77 256h0M332 245h0M221 196h0"/>
+</svg>

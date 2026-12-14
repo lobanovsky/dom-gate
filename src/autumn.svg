@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="360" height="320">
+  <defs>
+    <g id="maple">
+      <path d="M0-24L5-13L10-16L8-3L17-10L17-5L24-6L21 2L24 4L10 13L12 17L0 15L-12 17L-10 13L-24 4L-21 2L-24-6L-17-5L-17-10L-8-3L-10-16L-5-13Z"/>
+      <path d="M0 24V-13M-15 0L0 11L15 0" fill="none" stroke="#ffe2a6" stroke-width="1.7" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <use xlink:href="#maple" fill="#e77142" transform="translate(47 115) rotate(-26)"/>
+  <use xlink:href="#maple" fill="#eda52d" transform="translate(210 38) rotate(40) scale(.64)"/>
+  <use xlink:href="#maple" fill="#f3a135" transform="translate(304 167) rotate(29) scale(1.15)"/>
+  <use xlink:href="#maple" fill="#c94b36" transform="translate(138 232) rotate(65) scale(.74)"/>
+  <use xlink:href="#maple" fill="#f09540" transform="translate(31 282) rotate(-48) scale(.54)"/>
+  <path stroke="#efa45b" stroke-width="5" stroke-linecap="round" d="M110 69h0M164 151h0M302 52h0M245 257h0M66 206h0M159 303h0"/>
+  <path stroke="white" stroke-width="5" stroke-linecap="round" d="M14 43h0M151 94h0M255 106h0M77 256h0M332 245h0M221 196h0"/>
+</svg>

@@ -4,6 +4,7 @@ import {styled} from "@mui/material";
 import {ThemeProvider, createTheme} from '@mui/material/styles';
 import CssBaseline from '@mui/material/CssBaseline';
 
+import {useSeason} from './hooks/use-season';
 import {AppHeader} from "components/layout";
 import {Loading} from "components/loading";
 import {Container, FlexBox} from "components/styled";
@@ -111,6 +112,7 @@ const Layout = styled(FlexBox)`
 `
 
 function App() {
+    const season = useSeason();
     const dispatch = useDispatch();
     const auth = useSelector(getAuth);
     const [preferences, setPreferences] = useState<Record<string, 'light' | 'dark'>>(() => {
@@ -150,7 +152,7 @@ function App() {
     return (
         <ThemeProvider theme={theme}>
             <CssBaseline/>
-            <div className="App">
+            <div className="App" data-season={season}>
                 {isCheckingToken && <Loading/>}
                 <Layout style={IS_DEBUG ? {background: '#f48ca7'} : {}}>
                     <AppHeader dark={dark} onToggleTheme={toggleTheme}/>

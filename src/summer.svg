@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="360" height="320">
+  <defs>
+    <g id="sun">
+      <circle r="16" fill="#ffbd36"/>
+      <circle cy="-2" r="14" fill="#ffdb54"/>
+      <path stroke="#ffb629" stroke-width="3.5" stroke-linecap="round" d="M0-22v-6M0 22v6M22 0h6M-22 0h-6M16 16l4 4M-16-16l-4-4M-16 16l-4 4M16-16l4-4"/>
+    </g>
+    <path id="cloud" fill="white" d="M-21 7a8 8 0 1 1 3-16a13 13 0 0 1 25-2a10 10 0 0 1 13 4a7 7 0 0 1 0 14Z"/>
+  </defs>
+  <use xlink:href="#sun" transform="translate(58 121) rotate(14)"/>
+  <use xlink:href="#sun" transform="translate(285 230) scale(.75)"/>
+  <use xlink:href="#sun" transform="translate(185 32) scale(.53)"/>
+  <g opacity=".84">
+    <use xlink:href="#cloud" transform="translate(83 138) scale(.8)"/>
+    <use xlink:href="#cloud" transform="translate(275 106)"/>
+    <use xlink:href="#cloud" transform="translate(153 225) scale(.6)"/>
+    <use xlink:href="#cloud" transform="translate(40 283) scale(.75)"/>
+  </g>
+  <path stroke="white" stroke-width="4" stroke-linecap="round" d="M24 32h0M161 128h0M321 51h0M200 292h0M44 210h0M249 165h0M340 269h0"/>
+</svg>

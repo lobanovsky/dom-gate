@@ -3,13 +3,35 @@
     width: 100%;
     height: 100vh;
     height: 100dvh;
-    --winter-sky: linear-gradient(155deg, #b5dafa, #eaf5ff 53%, #bddfef);
-    background: url('./snow.svg') center top repeat, var(--winter-sky);
+    background: var(--pattern) center top repeat, var(--sky);
+}
+
+.App[data-season="winter"] {
+    --pattern: url('./snow.svg');
+    --sky: linear-gradient(155deg, #b5dafa, #eaf5ff 53%, #bddfef);
+    --night: linear-gradient(155deg, #183858, #101c32 55%, #154254);
+}
+
+.App[data-season="spring"] {
+    --pattern: url('./spring.svg');
+    --sky: linear-gradient(155deg, #c5efd9, #f3fae3 53%, #cdebbd);
+    --night: linear-gradient(155deg, #14453e, #11252c 55%, #244635);
+}
+
+.App[data-season="summer"] {
+    --pattern: url('./summer.svg');
+    --sky: linear-gradient(155deg, #a6ddff, #e0f6ff 53%, #fff1bd);
+    --night: linear-gradient(155deg, #174365, #16223e 55%, #554130);
+}
+
+.App[data-season="autumn"] {
+    --pattern: url('./autumn.svg');
+    --sky: linear-gradient(155deg, #ffdbb6, #fff4dc 53%, #f6c7ad);
+    --night: linear-gradient(155deg, #53303a, #271d2a 55%, #613d27);
 }
 
 :root[data-theme='dark'] .App {
-    --winter-sky: linear-gradient(155deg, #183858, #101c32 55%, #154254);
-    background-image: linear-gradient(#0b203762, #0b203762), url('./snow.svg'), var(--winter-sky);
+    background-image: linear-gradient(#0b203762, #0b203762), var(--pattern), var(--night);
 }
 
 #notistack-snackbar {
